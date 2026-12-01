@@ -5,6 +5,7 @@
  * Contains advanced_search_tips.module.
  */
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\advanced_search\Form\SettingsForm;
@@ -41,7 +42,9 @@ function advanced_search_tips_theme() {
  * Implements hook_form_alter().
  */
 function advanced_search_tips_form_alter(&$form, FormStateInterface $form_state, $form_id) {
-  $config = \Drupal::service('config.factory')->getEditable(SettingsForm::CONFIG_NAME);
+  // The config name of advanced_search's SettingsForm::CONFIG_NAME, spelled
+  // out: this hook runs for every form, and advanced_search may be missing.
+  $config = \Drupal::service('config.factory')->getEditable('advanced_search.settings');
 
   if ($form_id === "advanced_search_form") {
     if (isset($form['ajax']['recursive'])) {
@@ -132,6 +135,11 @@ function advanced_search_tips_form_alter(&$form, FormStateInterface $form_state,
     $form['#submit'][] = 'advanced_search_tips_form_submit';
   }
   if ($form_id === "advanced_search_form") {
+    // The tips and the checkbox settings come from this config: show its
+    // changes on cached pages too.
+    CacheableMetadata::createFromRenderArray($form)
+      ->addCacheableDependency($config)
+      ->applyTo($form);
     $form['#attached']['library'][] = 'advanced_search_tips/advanced.search.tips';
     if (\Drupal::service('theme.manager')->getActiveTheme()->getName() !== "barriodepartments") {
       $form['#attached']['library'][] = 'advanced_search_tips/bootstrap.modal';

@@ -1,0 +1,6 @@
+name: 'Advanced Search Tips test'
+type: module
+description: 'Stand-ins for the Advanced Search form and the advanced_search view route.'
+package: Testing
+core_version_requirement: ^10 || ^11
+hidden: true
