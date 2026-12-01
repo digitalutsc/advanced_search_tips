@@ -61,7 +61,7 @@ class RequestSubscriber implements EventSubscriberInterface {
       if (is_array($values)) {
         $condition = TRUE;
         foreach ($values as $value) {
-          if (array_key_exists('f', $value) && array_key_exists('v', $value)) {
+          if (is_array($value) && array_key_exists('f', $value) && array_key_exists('v', $value)) {
             $condition &= TRUE;
           }
           else {
