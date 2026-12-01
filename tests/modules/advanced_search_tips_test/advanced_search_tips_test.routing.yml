@@ -1,0 +1,17 @@
+# Named like the page display of the advanced_search view on the sites, which
+# is what RequestSubscriber checks.
+view.advanced_search.page_1:
+  path: '/advanced-search-tips-test/search'
+  defaults:
+    _form: '\Drupal\advanced_search_tips_test\Form\AdvancedSearchForm'
+    _title: 'Search'
+  requirements:
+    _access: 'TRUE'
+
+advanced_search_tips_test.other:
+  path: '/advanced-search-tips-test/other'
+  defaults:
+    _form: '\Drupal\advanced_search_tips_test\Form\AdvancedSearchForm'
+    _title: 'Other'
+  requirements:
+    _access: 'TRUE'
