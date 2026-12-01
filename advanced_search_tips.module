@@ -41,7 +41,9 @@ function advanced_search_tips_theme() {
  * Implements hook_form_alter().
  */
 function advanced_search_tips_form_alter(&$form, FormStateInterface $form_state, $form_id) {
-  $config = \Drupal::service('config.factory')->getEditable(SettingsForm::CONFIG_NAME);
+  // The config name of advanced_search's SettingsForm::CONFIG_NAME, spelled
+  // out: this hook runs for every form, and advanced_search may be missing.
+  $config = \Drupal::service('config.factory')->getEditable('advanced_search.settings');
 
   if ($form_id === "advanced_search_form") {
     if (isset($form['ajax']['recursive'])) {
